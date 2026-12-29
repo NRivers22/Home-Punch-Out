@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home Punch-Out</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Home Punch-Out">
+<meta name="theme-color" content="#1668b3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:light-dark(#fff,#10161c);color:light-dark(#14202b,#eef2f5);font:17px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:100%;max-width:400px;display:grid;gap:20px}
+img{width:128px;height:128px;border-radius:28px}
+h1{margin:0;font-size:34px;line-height:1.1}
+a{display:block;padding:15px;border-radius:4px;background:#1668b3;color:#fff;font-weight:600;text-align:center;text-decoration:none}
+a:focus-visible{outline:3px solid light-dark(#14202b,#fff);outline-offset:3px}
+h2{margin:0 0 8px;font-size:18px}
+ol{margin:0;padding-left:22px}li{margin:6px 0}
+.app section{display:none}
+</style>
+</head>
+<body>
+<main>
+<img src="icon-512.png" alt="">
+<h1>Home Punch-Out</h1>
+<a id="open" href="https://claude.ai/artifact/36etrY1Ub1Hf4ef66fbyYF">Open</a>
+<section>
+<h2>Add it to your iPhone</h2>
+<ol>
+<li>Open this page in Safari.</li>
+<li>Tap the Share button.</li>
+<li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+</ol>
+</section>
+</main>
+<script>
+// Opened from the home screen icon: go straight to the app, once. Coming back here leaves the Open button.
+const fromIcon = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+if (fromIcon) {
+  document.body.className = 'app';
+  let went; try { went = sessionStorage.went; sessionStorage.went = 1; } catch { }
+  if (!went) location.href = document.getElementById('open').href;
+}
+</script>
+</body>
+</html>
